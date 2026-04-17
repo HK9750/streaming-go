@@ -1,0 +1,8 @@
+.git
+.gitignore
+media
+tmp
+*.log
+*.out
+frontend/node_modules
+frontend/dist
