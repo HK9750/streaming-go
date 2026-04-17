@@ -62,6 +62,7 @@ export function VideoPage() {
         <VideoPlayer
           src={apiURL(video.master_url)}
           poster={video.thumbnail_url ? apiURL(video.thumbnail_url) : undefined}
+          title={video.title}
         />
       ) : (
         <p className="meta-text">Transcoding in progress. This page refreshes automatically.</p>

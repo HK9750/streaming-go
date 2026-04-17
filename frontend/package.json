@@ -9,15 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@vidstack/react": "^0.6.15",
     "@tanstack/react-query": "^5.99.0",
     "@tanstack/react-router": "^1.168.22",
-    "hls.js": "^1.6.16",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react-swc": "^4.3.0",
     "typescript": "^6.0.3",
     "vite": "^8.0.8"

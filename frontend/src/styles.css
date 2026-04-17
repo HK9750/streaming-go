@@ -1,3 +1,18 @@
+@import 'vidstack/styles/defaults.css';
+@import 'vidstack/styles/base.css';
+@import 'vidstack/styles/ui/buttons.css';
+@import 'vidstack/styles/ui/sliders.css';
+@import 'vidstack/styles/ui/menus.css';
+@import 'vidstack/styles/ui/tooltips.css';
+@import 'vidstack/styles/ui/captions.css';
+@import 'vidstack/styles/ui/live.css';
+@import 'vidstack/styles/ui/buffering.css';
+@import 'vidstack/styles/community-skin/video.css';
+
+:root {
+  color-scheme: light;
+}
+
 :root {
   --bg-top: #f4efe6;
   --bg-bottom: #dbe6f2;
@@ -286,9 +301,71 @@ input:focus-visible {
 
 .video-player {
   width: 100%;
-  max-height: min(68vh, 650px);
+  aspect-ratio: 16 / 9;
+  max-height: min(68vh, 720px);
   border-radius: 1rem;
   background: #10171d;
+  overflow: hidden;
+}
+
+.video-player-shell {
+  border: 1px solid rgba(71, 95, 122, 0.24);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #0f141a;
+  box-shadow: 0 16px 42px rgba(12, 18, 26, 0.2);
+}
+
+.video-player .vds-poster {
+  object-fit: cover;
+}
+
+.video-player media-outlet,
+.video-player media-outlet video,
+.video-player media-poster {
+  border-radius: 1rem;
+}
+
+.video-player .video-poster {
+  object-fit: cover;
+}
+
+.video-player {
+  --video-brand: #e08352;
+  --video-focus-ring: 0 0 0 3px rgba(240, 154, 99, 0.48);
+  --video-font-family: 'Space Grotesk', 'Sora', sans-serif;
+  --video-controls-color: #f4f7fb;
+  --video-border-radius: 1rem;
+  --video-border: 1px solid rgba(83, 112, 141, 0.26);
+
+  --media-font-family: 'Space Grotesk', 'Sora', sans-serif;
+  --media-controls-color: #f4f7fb;
+  --media-button-size: 38px;
+  --media-button-border-radius: 0.58rem;
+  --media-button-hover-bg: rgba(255, 255, 255, 0.16);
+  --media-time-font-size: 0.83rem;
+  --media-time-color: #f7f8fb;
+  --media-time-letter-spacing: 0.01em;
+
+  --media-tooltip-bg: rgba(10, 13, 18, 0.94);
+  --media-tooltip-border: 1px solid rgba(126, 146, 170, 0.3);
+  --media-tooltip-border-radius: 0.52rem;
+  --media-tooltip-font-size: 0.76rem;
+
+  --media-menu-font-size: 0.84rem;
+  --media-menu-min-width: 230px;
+  --media-menu-bg: rgba(15, 21, 30, 0.96);
+  --media-menu-border: 1px solid rgba(126, 146, 170, 0.26);
+  --media-menu-border-radius: 0.75rem;
+  --media-menu-box-shadow: 0 16px 30px rgba(5, 8, 12, 0.28);
+  --media-menu-item-hover-bg: rgba(255, 255, 255, 0.13);
+
+  --media-slider-track-height: 4px;
+  --media-slider-track-bg: rgba(255, 255, 255, 0.22);
+  --media-slider-track-fill-bg: linear-gradient(90deg, #dd8254, #f0af67);
+  --media-slider-thumb-border: 1px solid rgba(252, 252, 252, 0.5);
+  --media-slider-thumb-bg: #fff9f4;
+  --video-time-bg: transparent;
 }
 
 .video-meta-grid {

@@ -1,44 +1,33 @@
-import { useEffect, useRef } from 'react'
-import Hls from 'hls.js'
+import {
+  MediaCommunitySkin,
+  MediaOutlet,
+  MediaPlayer,
+  MediaPoster,
+} from '@vidstack/react'
 
 interface VideoPlayerProps {
   src: string
   poster?: string
+  title?: string
 }
 
-export function VideoPlayer({ src, poster }: VideoPlayerProps) {
-  const ref = useRef<HTMLVideoElement | null>(null)
-
-  useEffect(() => {
-    const video = ref.current
-    if (!video) {
-      return
-    }
-
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = src
-      return
-    }
-
-    if (!Hls.isSupported()) {
-      return
-    }
-
-    const hls = new Hls({
-      maxBufferLength: 30,
-      enableWorker: true,
-    })
-    hls.loadSource(src)
-    hls.attachMedia(video)
-
-    return () => {
-      hls.destroy()
-    }
-  }, [src])
-
+export function VideoPlayer({ src, poster, title = 'StreamForge video' }: VideoPlayerProps) {
   return (
-    <video ref={ref} controls playsInline poster={poster} className="video-player">
-      Your browser does not support video playback.
-    </video>
+    <div className="video-player-shell">
+      <MediaPlayer
+        className="video-player"
+        title={title}
+        src={src}
+        viewType="video"
+        streamType="on-demand"
+        aspectRatio={16 / 9}
+        crossOrigin
+        playsinline
+      >
+        <MediaOutlet />
+        {poster ? <MediaPoster className="video-poster" src={poster} alt={title} /> : null}
+        <MediaCommunitySkin />
+      </MediaPlayer>
+    </div>
   )
 }
